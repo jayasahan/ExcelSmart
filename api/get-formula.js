@@ -4,8 +4,17 @@ const { GoogleGenerativeAI } = require('@google/generative-ai');
 // This is the main handler function for the serverless endpoint
 module.exports = async (req, res) => {
   // --- NEW: SET CORS HEADERS ---
-  // This allows your Vercel domain to be accessed by the add-in.
-  res.setHeader('Access-Control-Allow-Origin', 'https://excel-smart.vercel.app');
+  // Allow known app origins (local dev, production, and preview deployments).
+  const origin = req.headers.origin;
+  if (
+    origin &&
+    (origin === 'https://localhost:3000' ||
+      origin === 'https://excel-smart.vercel.app' ||
+      origin.endsWith('.vercel.app'))
+  ) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
